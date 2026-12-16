@@ -1,6 +1,7 @@
 /* Site palette and shared layout */
 :root{
   color-scheme:light;
+  --edge:clamp(1rem,2.6vw,3rem);
   --ink:#12283f;
   --body:#354e60;
   --muted:#496476;
@@ -28,6 +29,8 @@ h2{font-size:clamp(1.7rem,3vw,2.15rem)}
 h3{font-size:1.33rem}
 p{max-width:64ch}
 .wrap{width:min(1120px,89%);margin-inline:auto}
+/* Align both bars and the home sections to the same inset, even on wide screens. */
+.wrap.top,.wrap.foot,.home main .wrap{width:calc(100% - 2 * var(--edge))}
 .block{padding-block:clamp(2rem,4.3vw,3.7rem)}
 .skip{position:absolute;left:1rem;top:-10rem;z-index:5;background:#fff;padding:1rem}
 .skip:focus{top:1rem}
@@ -144,12 +147,14 @@ footer{margin-top:1rem}
   .section-top h2{font-size:1.3rem}
 }
 /* Fit the introduction and the four project previews to the available space. */
-.home main{display:flex;flex-direction:column;justify-content:space-between}
-.highlights{padding-block:clamp(1rem,3.6svh,3rem);margin-block:auto}
+.home{min-height:100svh}
+.home main{display:flex;flex-direction:column}
+.home .hero{display:grid;align-items:center;flex:1 0 auto}
+.highlights{padding-block:clamp(1rem,calc(10svh - 4rem),6rem)}
 .highlights .section-top{margin-bottom:clamp(.5rem,1.7svh,1.4rem)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.9rem,2vw,1.6rem)}
 .tile{display:block;text-decoration:none}
-.snapshot{position:relative;aspect-ratio:1.8;background:var(--mist);overflow:hidden;border-radius:10px;border:1px solid var(--line)}
+.snapshot{position:relative;width:100%;aspect-ratio:1.65;max-height:clamp(18svh,calc(70svh - 21.5rem),23svh);background:var(--mist);overflow:hidden;border-radius:10px;border:1px solid var(--line)}
 .snapshot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .duration{position:absolute;right:.4rem;bottom:.4rem;color:#fff;background:#12283feb;padding:1px .44rem;border-radius:5px;font-size:.75rem;font-weight:600}
 .tile-title{display:flex;align-items:center;justify-content:space-between;margin-top:.55rem;gap:.25rem}
@@ -158,12 +163,36 @@ footer{margin-top:1rem}
 .tile:hover .tile-action{text-decoration:underline}
 .home footer{margin-top:0}
 .home .foot{padding-block:clamp(.4rem,1.45svh,1.2rem)}
-.home .hero-grid{padding-block:clamp(1.6rem,calc(11svh - 3rem),4.7rem)}
+.home .hero-grid{padding-block:1.5rem}
 .home .hero h1{font-size:clamp(2.3rem,min(4.8vw,7svh),4.15rem);margin:.42rem 0 .85rem}
-.home .portrait{width:min(88%,31svh,320px)}
+.home .portrait{width:min(86%,34svh,40rem)}
 .home .lead{line-height:1.45}
 .home .availability{margin-top:.65rem}
 .home .actions{margin-top:1rem}
+@media(min-width:861px){
+  .top,.foot{font-size:clamp(.94rem,min(1.2vw,1.8svh),1.25rem)}
+  .top{min-height:clamp(74px,7.5svh,96px)}
+  .brand{font-size:1.23em}
+  .brand img{width:2.05em;height:auto}
+  nav a,.foot a{font-size:1em}
+  nav,.foot>div{gap:clamp(1rem,2.2vw,2.5rem)}
+  .home main{font-size:clamp(1rem,min(1.4vw,1.95svh),1.5rem)}
+  .home .hero h1{font-size:clamp(2.3rem,min(5.7vw,7.7svh),7.5rem);margin:.1em 0 .22em}
+  .home .hero .eyebrow{font-size:.8em}
+  .home .lead{font-size:1.15em}
+  .home .availability{margin-top:.8em}
+  .home .actions{gap:1.4em;margin-top:1.2em}
+  .home .button,.home .text-link{font-size:.98em}
+  .home .button{padding:.72em 1.12em}
+  .home main svg{width:1.05em;height:1.05em}
+  .highlights h2{font-size:2em}
+  .highlights .section-top{margin-bottom:1.05em}
+  .tiles{gap:clamp(1rem,1.85vw,2.25rem)}
+  .tile-title{margin-top:.7em}
+  .tile-title h3{font-size:1.2em}
+  .tile-action{font-size:.92em}
+  .duration{font-size:.78em}
+}
 @media(min-width:981px){
   .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.5rem}
   .work-page .preview{aspect-ratio:1.87}
@@ -171,8 +200,9 @@ footer{margin-top:1rem}
 @media(max-height:820px){
   .block,.intro{padding-block:1.55rem}
   .top{min-height:62px}
-  .home .hero-grid{padding-block:clamp(.95rem,calc(10svh - 3.3rem),1.85rem)}
+  .home .hero-grid{padding-block:.95rem}
   .home .actions{margin-top:.75rem}
+  .home .portrait{width:min(86%,31svh)}
   .highlights{padding-block:1rem}
   .highlights .section-top{margin-bottom:.65rem}
   .highlights h2{font-size:1.65rem}
@@ -198,12 +228,13 @@ footer{margin-top:1rem}
   .highlights .section-top{margin-bottom:.65rem}
   .highlights h2{font-size:1.4rem}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem}
+  .snapshot{max-height:clamp(3.5rem,calc(45svh - 17.5rem),17svh)}
   .tile-title{margin-top:.4rem}
   .tile-title svg{width:14px}
   .tile-action{font-size:.83rem}
   .tile-title h3{font-size:1.05rem}
-  .foot{justify-content:center}
-  .foot>div{justify-content:center}
+  .foot>div{width:100%;justify-content:space-between}
+  .foot>span{margin-inline:auto}
   .foot{font-size:.84rem}
   .home .foot a{padding-block:.3rem}
   .intro{padding-block:1.3rem}
@@ -233,10 +264,11 @@ footer{margin-top:1rem}
   html{scroll-padding-top:.5rem}
 }
 
-@media(min-width:701px) and (max-width:860px) and (min-height:930px){
+@media(min-width:701px) and (max-aspect-ratio:9/10) and (min-height:900px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tile .snapshot{aspect-ratio:2.42}
-  .home .hero-grid{padding-block:2.1rem}
+  .tile .snapshot{aspect-ratio:2.15;max-height:min(17svh,calc(45svh - 18.5rem))}
+  .highlights{padding-block:clamp(1rem,calc(9svh - 4.5rem),4rem)}
+  .home .hero-grid{padding-block:1rem}
 }
 @media(max-width:700px){
   .home .foot{padding-block:.45rem}
@@ -264,8 +296,27 @@ footer{margin-top:1rem}
 }
 @media(max-height:670px) and (min-width:861px){
   .home .hero h1{margin-bottom:.45rem}
-  .home .tile .snapshot{aspect-ratio:2.2}
+  .home .tile .snapshot{aspect-ratio:2.2;max-height:18svh}
   .home .foot{padding-block:.22rem}
+  .highlights{padding-block:.65rem}
+}
+
+/* Expand the supporting pages on larger displays. Keep long-form text readable. */
+@media screen and (min-width:1200px){
+  .intro .wrap,main>.wrap.block{
+    width:min(102rem,calc(100% - 2 * var(--edge)));
+    font-size:clamp(1rem,min(1.28vw,2svh),1.35rem)
+  }
+  .intro h1{font-size:4em}
+  .intro .eyebrow,.block .tech{font-size:.8em}
+  .block .story p{font-size:1.12em}
+  .block .story .button{margin-top:1em}
+  .block .button,.block .text-link,.work-info p:not(.tech),.examples p:not(.tech),.gallery p{font-size:1em}
+  .block h2{font-size:2em}
+  .facts h2,.contact-links h2,.resume-body h2{font-size:1.55em}
+  .block h3{font-size:1.25em}
+  .facts h3{font-size:1.04em}
+  .res{max-width:52em}
 }
 
 /* Guided capstone recording */
