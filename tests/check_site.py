@@ -43,6 +43,8 @@ for name in sorted(PAGES | {'abet.html'}):
         assert 'Spring 2027' in source
     if name in {'index.html', 'projects.html'}:
         assert 'href="abet.html"' in source
+    if name in {'abet.html', 'projects.html'}:
+        assert 'href="https://github.com/Shyed/abet-assessment-portal"' in source
     if name == 'abet.html':
         assert source.count('data-step=') == 18
         assert all(f'href="#{role}"' in source for role in ['faculty','coordinator','evaluator','administrator'])
