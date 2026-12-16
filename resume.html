@@ -1,55 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <!-- Basic setup + responsive design -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  
-  <!-- Page title-->
-  <title>Resume | Sheila Demonteverde</title>
-  
-  <!-- External CSS -->
-  <link rel="stylesheet" href="css-style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résumé | Sheila Demonteverde</title>
+  <meta name="description" content="Download my one-page software engineering résumé or browse my experience and education.">
+  <meta name="google-site-verification" content="3hqPPUpGrY_DRod2zw_x0LuNDbeC7lPo6dXnlzoXrDw">
+  <link rel="canonical" href="https://shyed.github.io/sheila-portfolio/resume.html">
+  <meta property="og:title" content="Résumé | Sheila Demonteverde">
+  <meta property="og:description" content="Download my one-page software engineering résumé or browse my experience and education.">
+  <meta property="og:url" content="https://shyed.github.io/sheila-portfolio/resume.html">
+  <meta property="og:image" content="https://shyed.github.io/sheila-portfolio/images/image.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="css-style.css">
+  <script src="js-script.js" defer></script>
 </head>
 <body>
-
-  <!-- Header with logo and navigation -->
-    <header>
-        <img src="images/logo.jpg" alt="Sheila Demonteverde Logo" class="logo" />
-        <h1>Sheila Demonteverde</h1>
-
-        <!-- Navigation links -->
-        <nav>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="resume.html">Resume</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="achievements.html">Achievements</a></li>
-          </ul>
-        </nav>
-      </header>
-
-  <!-- Main resume section-->
-  <main class="resume">
-    <h2>My Resume</h2>
-
-    <!-- Download button for PDF -->
-    <p style="text-align:center;">
-      <a href="Internship - Resume.pdf" download class="btn">📄 Download Resume (PDF)</a>
-    </p>
-
-    <!-- Embedded PDF viewer -->
-    <div class="pdf-viewer">
-      <embed src="Internship - Resume.pdf" width="100%" height="600px" type="application/pdf" />
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 Sheila Demonteverde</p>
-  </footer>
-
+<a href="#main" class="skip">Skip to content</a>
+<header class="masthead"><div class="wrap top">
+  <a href="index.html" class="brand"><img src="images/logo.jpg" alt="" width="38" height="38">Sheila Demonteverde</a>
+  <button id="toggle" aria-expanded="false" aria-controls="nav" hidden>Menu <svg width="18" height="14" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 2h18M0 7h18M0 12h18"/></svg></button>
+  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="achievements.html">Achievements</a><a aria-current="page" href="resume.html">Résumé</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main id="main"><header class="intro"><div class="wrap"><p class="eyebrow">Software engineering</p><h1>Résumé</h1></div></header>
+<div class="wrap block res">
+<div class="actions"><a class="button" href="Sheila-Demonteverde-Resume.pdf" download>Download PDF <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17" aria-hidden="true"><path d="M3 10h14M10 3l7 7-7 7"/></svg></a><a class="text-link" href="Sheila-Demonteverde-Resume.pdf">Open PDF<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a><a class="text-link" href="contact.html">Contact me<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17" aria-hidden="true"><path d="M3 10h14M10 3l7 7-7 7"/></svg></a></div>
+<div class="resume-body">
+<h2>Education</h2><p><strong>Pennsylvania State University</strong><br>B.S. in Software Engineering, expected Spring 2027</p>
+<p><strong>LaGuardia Community College, CUNY</strong><br>A.A.S. in Computer Programming and Systems Development, 2020. GPA 3.806.</p>
+<h2>Technical skills</h2><p>JavaScript, Java, C#, Python, SQL, C++, React, Node.js, Express, PostgreSQL, Supabase, MongoDB and MySQL.</p>
+<h2>Selected projects</h2><p><a href="demos/job-tracker.html?demo=1">Job Tracker</a> connects a React dashboard to Supabase authentication and PostgreSQL. The demo uses fictional records.</p>
+<p><a href="https://github.com/Shyed/InventoryTool-GUI">InventoryTool</a> was a three-person C# project. I helped connect the Windows interface to inventory logic and contributed to testing and the team demo.</p>
+<p><a href="https://github.com/Shyed/task-manager">Task Manager API</a> provides five Express endpoints backed by MongoDB. I tested requests and responses with Postman.</p>
+<h2>Experience</h2><p><strong>Administrative Assistant / Paralegal</strong><br>Guerrero Law Firm, PLLC, New York, NY<br>April 2014 – August 2020</p>
+<p>I managed confidential digital records, tracked deadlines and worked with clients, attorneys and agencies to keep case information up to date.</p>
+</div></div></main>
+<footer><div class="wrap foot"><span>© 2026 Sheila Demonteverde</span><div>
+  <a href="mailto:demonteverdesheila8@gmail.com">Email</a><a href="https://github.com/Shyed">GitHub</a><a href="https://www.linkedin.com/in/sheilademonteverde/">LinkedIn</a></div></div></footer>
 </body>
 </html>
